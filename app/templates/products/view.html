@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}View Product - {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h1>View Product</h1>
+        <dl class="row">
+            <dt class="col-sm-3">ID</dt>
+            <dd class="col-sm-9">{{ product.product_id }}</dd>
+
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">{{ product.name }}</dd>
+
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">{{ product.description or '-' }}</dd>
+        </dl>
+        <a href="{{ url_for('product_bp.edit_product', product_id=product.product_id) }}" class="btn btn-warning">Edit</a>
+        <a href="{{ url_for('product_bp.list_products') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

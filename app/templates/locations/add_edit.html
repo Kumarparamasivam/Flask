@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Location - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h1>{{ action }} Location</h1>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label">Location Name</label>
+                <input type="text" class="form-control" id="name" name="name" required value="{{ location.name if location else '' }}">
+            </div>
+            <button type="submit" class="btn btn-primary">{{ action }}</button>
+            <a href="{{ url_for('location_bp.list_locations') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

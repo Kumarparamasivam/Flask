@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Locations - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Locations</h1>
+            <a href="{{ url_for('location_bp.add_location') }}" class="btn btn-primary">Add New Location</a>
+        </div>
+        
+        {% if locations %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for location in locations %}
+                                    <tr>
+                                        <td>{{ location.location_id }}</td>
+                                        <td>{{ location.name }}</td>
+                                        <td>
+                                            <a href="{{ url_for('location_bp.view_location', location_id=location.location_id) }}" class="btn btn-sm btn-info">View</a>
+                                            <a href="{{ url_for('location_bp.edit_location', location_id=location.location_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                                            <form action="{{ url_for('location_bp.delete_location', location_id=location.location_id) }}" method="post" style="display:inline;">
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this location?')">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                No locations found. <a href="{{ url_for('location_bp.add_location') }}">Add your first location</a>.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

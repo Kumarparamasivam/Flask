@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Product - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h1>{{ action }} Product</h1>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label">Product Name</label>
+                <input type="text" class="form-control" id="name" name="name" required value="{{ product.name if product else '' }}">
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description (optional)</label>
+                <textarea class="form-control" id="description" name="description" rows="3">{{ product.description if product else '' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">{{ action }}</button>
+            <a href="{{ url_for('product_bp.list_products') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}View Product Movement{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1>View Product Movement</h1>
+        <dl class="row">
+            <dt class="col-sm-3">ID</dt>
+            <dd class="col-sm-9">{{ movement.movement_id }}</dd>
+
+            <dt class="col-sm-3">Timestamp</dt>
+            <dd class="col-sm-9">{{ movement.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</dd>
+
+            <dt class="col-sm-3">Product</dt>
+            <dd class="col-sm-9">{{ movement.product.name }}</dd>
+
+            <dt class="col-sm-3">From Location</dt>
+            <dd class="col-sm-9">{{ movement.from_location.name if movement.from_location else '-' }}</dd>
+
+            <dt class="col-sm-3">To Location</dt>
+            <dd class="col-sm-9">{{ movement.to_location.name if movement.to_location else '-' }}</dd>
+
+            <dt class="col-sm-3">Quantity</dt>
+            <dd class="col-sm-9">{{ movement.qty }}</dd>
+        </dl>
+        <a href="{{ url_for('movement_bp.edit_movement', movement_id=movement.movement_id) }}" class="btn btn-warning">Edit</a>
+        <a href="{{ url_for('movement_bp.list_movements') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Product Movement - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1>{{ action }} Product Movement</h1>
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="product_id" class="form-label">Product</label>
+                        <select class="form-select" id="product_id" name="product_id" required>
+                            <option value="">Select Product</option>
+                            {% for product in products %}
+                                <option value="{{ product.product_id }}" {% if movement and movement.product_id == product.product_id %}selected{% endif %}>{{ product.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="qty" class="form-label">Quantity</label>
+                        <input type="number" class="form-control" id="qty" name="qty" required min="1" value="{{ movement.qty if movement else '' }}">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="from_location_id" class="form-label">From Location (optional)</label>
+                        <select class="form-select" id="from_location_id" name="from_location_id">
+                            <option value="">Select From Location</option>
+                            {% for location in locations %}
+                                <option value="{{ location.location_id }}" {% if movement and movement.from_location_id == location.location_id %}selected{% endif %}>{{ location.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Leave empty for inbound movements (receiving stock)</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="to_location_id" class="form-label">To Location (optional)</label>
+                        <select class="form-select" id="to_location_id" name="to_location_id">
+                            <option value="">Select To Location</option>
+                            {% for location in locations %}
+                                <option value="{{ location.location_id }}" {% if movement and movement.to_location_id == location.location_id %}selected{% endif %}>{{ location.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Leave empty for outbound movements (shipping stock)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">{{ action }}</button>
+            <a href="{{ url_for('movement_bp.list_movements') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
